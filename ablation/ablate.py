@@ -1,4 +1,4 @@
-"""Switch-off ablations of submission #337501 (Table 4 of the technical write-up).
+"""Switch-off ablations of submission #337501.
 
 Usage:
     python ablation/ablate.py <variant> <net0> <net1> <out.jsonl> [--dataset DIR]

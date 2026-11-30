@@ -42,8 +42,8 @@ python -c "from tools.train.runtime import RuntimeTwin; print(RuntimeTwin(device
 
 ## Data
 
-Each update averages 16 networks; the loss is each network's final-layer MSE relative to that of the starting weights
-(write-up, Eq. 20). The 15,384 training networks were:
+Each update averages 16 networks; the loss is each network's final-layer MSE relative to that of the starting weights.
+The 15,384 training networks were:
 
 - networks 0-799 of the public `full` split, `hf://aicrowd/arc-whestbench-public-2026` revision `v2-phase2`
   (all-layer means from 1e9 samples); point `WHEST_FULL_DATASET` at a local copy of the prepared split;
@@ -59,5 +59,5 @@ Public networks 800-999 and the remaining corpus networks were held out for sele
 Adam with per-group learning rates (recipe `ta-v3`, scale 1.372), 50-update warm-up then constant rates, exponential
 moving averages of the weights (decays 0.995, 0.998, 0.9995, 0.9998) exported every 200 updates. The submitted weights are
 the average of the 0.998 averages of two runs at update 30,600: one run warm-started from `base/*.npz`, and a copy of it
-from update 20,232 on with a different data order. Appendix B of the write-up gives the details, including the export
-of the weights and their transfer to the later, FLOP-reduced submitted code by a weights-only swap.
+from update 20,232 on with a different data order. The weights were then exported and transferred to the later,
+FLOP-reduced submitted code by a weights-only swap.

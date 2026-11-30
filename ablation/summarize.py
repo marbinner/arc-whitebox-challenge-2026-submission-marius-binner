@@ -1,4 +1,4 @@
-"""Paired summary of ablate.py output (the statistics of Table 4 in the technical write-up).
+"""Paired summary of ablate.py output.
 
 Usage:
     python ablation/summarize.py results/*.jsonl

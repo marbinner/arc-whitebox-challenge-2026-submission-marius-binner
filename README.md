@@ -17,7 +17,7 @@ The technical write-up is [`paper/Binner-ARC-WBE-Phase2-writeup.pdf`](paper/Binn
 |---|---|
 | `submission-337501/`, `submission-337556/` | The two submitted folders, byte for byte |
 | `paper/` | The technical write-up (PDF) |
-| `ablation/` | The switch-off experiments of the write-up (Table 4) |
+| `ablation/` | The switch-off experiments of the write-up |
 | `training/` | The training code, the estimator source it trained, and the generator of the differentiable Torch twin ([README](training/README.md)) |
 
 Each submission folder is the exact submitted folder, byte for byte: `estimator.py` (the whole estimator in one file),
@@ -58,7 +58,7 @@ On a slow machine you may also want `--wall-time-limit 600`.
 
 ## Switch-off ablations
 
-`ablation/ablate.py` reproduces the switch-off table of the technical write-up (Table 4). It runs the exact submitted
+`ablation/ablate.py` reproduces the switch-off experiments of the technical write-up. It runs the exact submitted
 estimator of #337501 with one component switched off, without retraining, on networks of the public `full` split
 (labels from 1e9 samples). `ablation/summarize.py` then compares each variant with the unmodified estimator (`base`)
 network by network: geometric-mean ratio of the noise-corrected final-layer MSE with a 95% confidence interval, the
@@ -72,10 +72,10 @@ python ablation/ablate.py r8_off 896 960 results/r8_off.jsonl
 python ablation/summarize.py results/*.jsonl
 ```
 
-`python ablation/ablate.py --help` lists the variants; Table 5 of the write-up gives the parameters each one switches
-off. The first run downloads the prepared `full` split from Hugging Face (about 63 GB); `--dataset DIR` reads a local
-copy of it instead. Runs resume from an existing output file, and a range of networks can be split over several
-processes, each writing its own file.
+`python ablation/ablate.py --help` lists the variants; the `VARIANTS` and `SRC_PATCH` tables at the top of
+`ablation/ablate.py` give what each one switches off. The first run downloads the prepared `full` split from Hugging
+Face (about 63 GB); `--dataset DIR` reads a local copy of it instead. Runs resume from an existing output file, and a
+range of networks can be split over several processes, each writing its own file.
 
 ## How it works (short)
 
@@ -84,8 +84,8 @@ covariance, a factored representation of third cumulants ("sources × legs", wit
 layers and "births" of skew created by intermediate ReLUs), a scale-mixture model of fourth cumulants, and an
 Edgeworth readout. Three small learned heads correct the propagation inside the network; they were trained
 end-to-end through a differentiable twin of the estimator. The arithmetic is kept inside the FLOP budget with
-exact fast matrix multiplication schemes and exact restructuring. The write-up in `paper/` describes all of it, with
-derivations, an error analysis and the measurements behind each component.
+exact fast matrix multiplication schemes and exact restructuring. The write-up in `paper/` covers the propagation,
+the learned heads and their training, and analyses the remaining error.
 
 ## Licence and credits
 
@@ -106,4 +106,4 @@ Most of this estimator's code, and the tooling and tests behind it, were written
 the author's direction and review: OpenAI Codex and ChatGPT, Anthropic Claude Code, and Google Gemini. Most of the
 specific ideas were also proposed by the agents. The author directed the research, including which kinds of learning
 methods to try, set the acceptance tests and the rules for evidence, checked the results and made every submission
-decision. The write-up was drafted by Claude Code and reviewed by the author; its last section gives the details.
+decision. The write-up was drafted by Claude Code and reviewed by the author.
